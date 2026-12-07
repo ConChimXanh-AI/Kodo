@@ -1,0 +1,114 @@
+{
+  "name": "kodo-lang",
+  "displayName": "Kodo Language",
+  "description": "Syntax highlighting, snippets, and live AI-ready diagnostics for the Kodo (.kd) programming language.",
+  "version": "0.1.0",
+  "publisher": "kodo-lang",
+  "license": "MIT",
+  "type": "commonjs",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Linters",
+    "Snippets"
+  ],
+  "keywords": [
+    "kodo",
+    "kd",
+    "ai-native",
+    "language",
+    "diagnostics"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ConChimXanh-AI/Kodo"
+  },
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onLanguage:kodo"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "kodo",
+        "aliases": [
+          "Kodo",
+          "kodo"
+        ],
+        "extensions": [
+          ".kd"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "kodo",
+        "scopeName": "source.kodo",
+        "path": "./syntaxes/kodo.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "kodo",
+        "path": "./snippets/kodo.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "kodo.checkFile",
+        "title": "Kodo: Check Current File"
+      },
+      {
+        "command": "kodo.formatFile",
+        "title": "Kodo: Format Current File"
+      }
+    ],
+    "configuration": {
+      "title": "Kodo",
+      "properties": {
+        "kodo.useLsp": {
+          "type": "boolean",
+          "default": true,
+          "description": "Connect directly to the built-in Kodo Language Server (dist/lsp/server.js or kodo lsp) for live diagnostics, hover, completion, go-to-definition, rename, and formatting."
+        },
+        "kodo.lspPath": {
+          "type": "string",
+          "default": "",
+          "description": "Optional explicit path to dist/lsp/server.js. When empty, auto-detects workspace dist/lsp/server.js or falls back to kodo lsp."
+        },
+        "kodo.cliPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to Kodo CLI script (dist/cli/main.js) or kodo executable. When empty, auto-detects dist/cli/main.js in the workspace or falls back to kodo on PATH."
+        },
+        "kodo.nodePath": {
+          "type": "string",
+          "default": "node",
+          "description": "Node.js executable used when invoking .js CLI scripts."
+        },
+        "kodo.checkOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run kodo check --json automatically when saving a .kd file."
+        },
+        "kodo.checkOnOpen": {
+          "type": "boolean",
+          "default": true,
+          "description": "Run kodo check --json automatically when opening a .kd file."
+        },
+        "kodo.timeoutMs": {
+          "type": "number",
+          "default": 8000,
+          "minimum": 500,
+          "description": "Timeout in milliseconds for each CLI invocation."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "npx --yes @vscode/vsce package --no-dependencies"
+  }
+}

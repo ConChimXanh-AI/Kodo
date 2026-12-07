@@ -1,0 +1,21 @@
+fn is_prime(n: Int) -> Bool {
+  if n < 2 { ret false }
+  mut d = 2
+  while d * d <= n {
+    if n % d == 0 { ret false }
+    d += 1
+  }
+  true
+}
+
+fn main() !io {
+  mut count = 0
+  mut total = 0
+  for n in 2..=200 {
+    if is_prime(n) {
+      count += 1
+      total += n
+    }
+  }
+  Io.println("primes={count} sum={total}")
+}

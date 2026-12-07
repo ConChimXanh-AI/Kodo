@@ -1,0 +1,20 @@
+fn fib_memo(n: Int, memo: Map[Int, Int]) -> Int {
+  mut m = memo
+  mut i = 2
+  while i <= n {
+    let a = match Map.get(m, i - 1) { Some(v) => v, None => 0 }
+    let b = match Map.get(m, i - 2) { Some(v) => v, None => 0 }
+    m = Map.set(m, i, a + b)
+    i += 1
+  }
+  match Map.get(m, n) { Some(v) => v, None => 0 }
+}
+
+fn main() !io {
+  let base = #{0: 0, 1: 1}
+  mut sum = 0
+  for i in 0..=15 {
+    sum += fib_memo(i, base)
+  }
+  Io.println("fib15={fib_memo(15, base)} sum={sum}")
+}

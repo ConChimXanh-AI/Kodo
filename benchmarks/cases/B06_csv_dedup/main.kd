@@ -1,0 +1,17 @@
+fn clean_dedup(rows: List[Str]) -> List[Str] {
+  mut seen: Map[Str, Bool] = #{}
+  mut out: List[Str] = []
+  for raw in rows {
+    let key = raw.trim().to_lower()
+    if Str.len(key) > 0 and not Map.has(seen, key) {
+      seen = Map.set(seen, key, true)
+      out = List.push(out, key)
+    }
+  }
+  out
+}
+
+fn main() !io {
+  let rows = ["  An  ", "", "an", "  Binh", "BINH ", "Chau"]
+  Io.println(Str.join(clean_dedup(rows), ","))
+}

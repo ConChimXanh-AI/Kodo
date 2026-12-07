@@ -1,0 +1,504 @@
+{
+  "generatedAt": "2026-12-07T13:10:57.972Z",
+  "environment": {
+    "os": "win32 10.0.26300",
+    "node": "v24.19.0",
+    "python": "Python 3.13.17",
+    "tokenizer": "gpt-tokenizer@4.1.2 (cl100k_base & o200k_base)"
+  },
+  "summary": {
+    "total_tasks": 15,
+    "parity_passed": 15,
+    "kodo_chars": 10315,
+    "ts_chars": 13501,
+    "py_chars": 12843,
+    "kodo_tokens_cl100k": 3520,
+    "ts_tokens_cl100k": 4253,
+    "py_tokens_cl100k": 3688,
+    "kodo_tokens_o200k": 3513,
+    "ts_tokens_o200k": 4254,
+    "py_tokens_o200k": 3664
+  },
+  "tasks": [
+    {
+      "id": "B01",
+      "dir": "B01_fibonacci_memo",
+      "kodo": {
+        "chars": 528,
+        "tokens_cl100k": 214,
+        "tokens_o200k": 214,
+        "compile_ms": 2.7,
+        "run_node_ms": 270.53,
+        "run_py_ms": 495.65,
+        "parity_ok": true
+      },
+      "ts": {
+        "chars": 481,
+        "tokens_cl100k": 177,
+        "tokens_o200k": 178,
+        "run_ms": 198.36
+      },
+      "py": {
+        "chars": 430,
+        "tokens_cl100k": 167,
+        "tokens_o200k": 167,
+        "run_ms": 87.33
+      }
+    },
+    {
+      "id": "B02",
+      "dir": "B02_prime_sieve",
+      "kodo": {
+        "chars": 339,
+        "tokens_cl100k": 131,
+        "tokens_o200k": 131,
+        "compile_ms": 0.84,
+        "run_node_ms": 232.48,
+        "run_py_ms": 417.62,
+        "parity_ok": true
+      },
+      "ts": {
+        "chars": 389,
+        "tokens_cl100k": 138,
+        "tokens_o200k": 138,
+        "run_ms": 233.37
+      },
+      "py": {
+        "chars": 404,
+        "tokens_cl100k": 129,
+        "tokens_o200k": 129,
+        "run_ms": 86.71
+      }
+    },
+    {
+      "id": "B03",
+      "dir": "B03_money_split",
+      "kodo": {
+        "chars": 297,
+        "tokens_cl100k": 99,
+        "tokens_o200k": 100,
+        "compile_ms": 0.92,
+        "run_node_ms": 364.3,
+        "run_py_ms": 492.74,
+        "parity_ok": true
+      },
+      "ts": {
+        "chars": 371,
+        "tokens_cl100k": 110,
+        "tokens_o200k": 110,
+        "run_ms": 202.09
+      },
+      "py": {
+        "chars": 334,
+        "tokens_cl100k": 106,
+        "tokens_o200k": 106,
+        "run_ms": 84.81
+      }
+    },
+    {
+      "id": "B04",
+      "dir": "B04_sales_groupby",
+      "kodo": {
+        "chars": 813,
+        "tokens_cl100k": 281,
+        "tokens_o200k": 278,
+        "compile_ms": 1.95,
+        "run_node_ms": 252.16,
+        "run_py_ms": 452.34,
+        "parity_ok": true
+      },
+      "ts": {
+        "chars": 840,
+        "tokens_cl100k": 264,
+        "tokens_o200k": 261,
+        "run_ms": 311.64
+      },
+      "py": {
+        "chars": 818,
+        "tokens_cl100k": 247,
+        "tokens_o200k": 242,
+        "run_ms": 241.47
+      }
+    },
+    {
+      "id": "B05",
+      "dir": "B05_log_parser",
+      "kodo": {
+        "chars": 684,
+        "tokens_cl100k": 219,
+        "tokens_o200k": 219,
+        "compile_ms": 1.04,
+        "run_node_ms": 234.63,
+        "run_py_ms": 467.6,
+        "parity_ok": true
+      },
+      "ts": {
+        "chars": 902,
+        "tokens_cl100k": 294,
+        "tokens_o200k": 295,
+        "run_ms": 209.6
+      },
+      "py": {
+        "chars": 700,
+        "tokens_cl100k": 204,
+        "tokens_o200k": 205,
+        "run_ms": 82.54
+      }
+    },
+    {
+      "id": "B06",
+      "dir": "B06_csv_dedup",
+      "kodo": {
+        "chars": 429,
+        "tokens_cl100k": 150,
+        "tokens_o200k": 150,
+        "compile_ms": 0.5,
+        "run_node_ms": 234.08,
+        "run_py_ms": 426.95,
+        "parity_ok": true
+      },
+      "ts": {
+        "chars": 443,
+        "tokens_cl100k": 127,
+        "tokens_o200k": 127,
+        "run_ms": 231.02
+      },
+      "py": {
+        "chars": 426,
+        "tokens_cl100k": 126,
+        "tokens_o200k": 127,
+        "run_ms": 89.24
+      }
+    },
+    {
+      "id": "B07",
+      "dir": "B07_json_validator",
+      "kodo": {
+        "chars": 825,
+        "tokens_cl100k": 266,
+        "tokens_o200k": 266,
+        "compile_ms": 1.9,
+        "run_node_ms": 279.76,
+        "run_py_ms": 539.35,
+        "parity_ok": true
+      },
+      "ts": {
+        "chars": 1404,
+        "tokens_cl100k": 409,
+        "tokens_o200k": 411,
+        "run_ms": 239.31
+      },
+      "py": {
+        "chars": 1285,
+        "tokens_cl100k": 336,
+        "tokens_o200k": 336,
+        "run_ms": 285.94
+      }
+    },
+    {
+      "id": "B08",
+      "dir": "B08_config_merge",
+      "kodo": {
+        "chars": 833,
+        "tokens_cl100k": 275,
+        "tokens_o200k": 275,
+        "compile_ms": 1.61,
+        "run_node_ms": 238.31,
+        "run_py_ms": 504.61,
+        "parity_ok": true
+      },
+      "ts": {
+        "chars": 985,
+        "tokens_cl100k": 276,
+        "tokens_o200k": 277,
+        "run_ms": 235.23
+      },
+      "py": {
+        "chars": 987,
+        "tokens_cl100k": 266,
+        "tokens_o200k": 266,
+        "run_ms": 260.71
+      }
+    },
+    {
+      "id": "B09",
+      "dir": "B09_cart_pricing",
+      "kodo": {
+        "chars": 819,
+        "tokens_cl100k": 295,
+        "tokens_o200k": 295,
+        "compile_ms": 1.43,
+        "run_node_ms": 323.04,
+        "run_py_ms": 492.57,
+        "parity_ok": true
+      },
+      "ts": {
+        "chars": 1095,
+        "tokens_cl100k": 361,
+        "tokens_o200k": 358,
+        "run_ms": 258.59
+      },
+      "py": {
+        "chars": 1159,
+        "tokens_cl100k": 348,
+        "tokens_o200k": 344,
+        "run_ms": 284.34
+      }
+    },
+    {
+      "id": "B10",
+      "dir": "B10_order_fsm",
+      "kodo": {
+        "chars": 1174,
+        "tokens_cl100k": 378,
+        "tokens_o200k": 378,
+        "compile_ms": 3.29,
+        "run_node_ms": 343.22,
+        "run_py_ms": 444.6,
+        "parity_ok": true
+      },
+      "ts": {
+        "chars": 1809,
+        "tokens_cl100k": 570,
+        "tokens_o200k": 570,
+        "run_ms": 241.6
+      },
+      "py": {
+        "chars": 1963,
+        "tokens_cl100k": 468,
+        "tokens_o200k": 463,
+        "run_ms": 281.57
+      }
+    },
+    {
+      "id": "B11",
+      "dir": "B11_expr_eval",
+      "kodo": {
+        "chars": 795,
+        "tokens_cl100k": 294,
+        "tokens_o200k": 294,
+        "compile_ms": 2.01,
+        "run_node_ms": 394.9,
+        "run_py_ms": 578.41,
+        "parity_ok": true
+      },
+      "ts": {
+        "chars": 1491,
+        "tokens_cl100k": 523,
+        "tokens_o200k": 523,
+        "run_ms": 283.09
+      },
+      "py": {
+        "chars": 1436,
+        "tokens_cl100k": 426,
+        "tokens_o200k": 422,
+        "run_ms": 334.24
+      }
+    },
+    {
+      "id": "B12",
+      "dir": "B12_rbac_policy",
+      "kodo": {
+        "chars": 669,
+        "tokens_cl100k": 215,
+        "tokens_o200k": 215,
+        "compile_ms": 1.24,
+        "run_node_ms": 391.17,
+        "run_py_ms": 760.56,
+        "parity_ok": true
+      },
+      "ts": {
+        "chars": 788,
+        "tokens_cl100k": 234,
+        "tokens_o200k": 239,
+        "run_ms": 313.19
+      },
+      "py": {
+        "chars": 846,
+        "tokens_cl100k": 248,
+        "tokens_o200k": 247,
+        "run_ms": 384.94
+      }
+    },
+    {
+      "id": "B13",
+      "dir": "B13_vn_word_freq",
+      "kodo": {
+        "chars": 709,
+        "tokens_cl100k": 234,
+        "tokens_o200k": 229,
+        "compile_ms": 1.34,
+        "run_node_ms": 377.25,
+        "run_py_ms": 973.96,
+        "parity_ok": true
+      },
+      "ts": {
+        "chars": 660,
+        "tokens_cl100k": 193,
+        "tokens_o200k": 189,
+        "run_ms": 326.59
+      },
+      "py": {
+        "chars": 629,
+        "tokens_cl100k": 192,
+        "tokens_o200k": 185,
+        "run_ms": 466.87
+      }
+    },
+    {
+      "id": "B14",
+      "dir": "B14_rate_limiter",
+      "kodo": {
+        "chars": 664,
+        "tokens_cl100k": 213,
+        "tokens_o200k": 213,
+        "compile_ms": 1.03,
+        "run_node_ms": 303.49,
+        "run_py_ms": 649.85,
+        "parity_ok": true
+      },
+      "ts": {
+        "chars": 825,
+        "tokens_cl100k": 254,
+        "tokens_o200k": 254,
+        "run_ms": 315.87
+      },
+      "py": {
+        "chars": 728,
+        "tokens_cl100k": 209,
+        "tokens_o200k": 208,
+        "run_ms": 430.95
+      }
+    },
+    {
+      "id": "B15",
+      "dir": "B15_api_retry_breaker",
+      "kodo": {
+        "chars": 737,
+        "tokens_cl100k": 256,
+        "tokens_o200k": 256,
+        "compile_ms": 1.26,
+        "run_node_ms": 355.68,
+        "run_py_ms": 852.23,
+        "parity_ok": true
+      },
+      "ts": {
+        "chars": 1018,
+        "tokens_cl100k": 323,
+        "tokens_o200k": 324,
+        "run_ms": 368.57
+      },
+      "py": {
+        "chars": 698,
+        "tokens_cl100k": 216,
+        "tokens_o200k": 217,
+        "run_ms": 154.31
+      }
+    }
+  ],
+  "negativeCatch": {
+    "total": 12,
+    "kodo": 12,
+    "tsc_default": 2,
+    "tsc_strict": 5,
+    "python_py_compile": 0,
+    "details": [
+      {
+        "id": "N01_unhandled_result",
+        "label": "Silently dropping failable Result return value",
+        "kodo": "E3035",
+        "tsc_default": "MISSED",
+        "tsc_strict": "MISSED",
+        "python_py_compile": "MISSED"
+      },
+      {
+        "id": "N02_null_deref",
+        "label": "Dereferencing optional/nullable value without check",
+        "kodo": "E3010",
+        "tsc_default": "MISSED",
+        "tsc_strict": "CAUGHT",
+        "python_py_compile": "MISSED"
+      },
+      {
+        "id": "N03_non_exhaustive_match",
+        "label": "Non-exhaustive match missing an enum/union variant",
+        "kodo": "E3030",
+        "tsc_default": "MISSED",
+        "tsc_strict": "CAUGHT",
+        "python_py_compile": "MISSED"
+      },
+      {
+        "id": "N04_int_float_mix",
+        "label": "Implicit Int + Float addition",
+        "kodo": "E3010",
+        "tsc_default": "MISSED",
+        "tsc_strict": "MISSED",
+        "python_py_compile": "MISSED"
+      },
+      {
+        "id": "N05_int_div_ambiguity",
+        "label": "Ambiguous Int / Int division (float vs floor)",
+        "kodo": "E3012",
+        "tsc_default": "MISSED",
+        "tsc_strict": "MISSED",
+        "python_py_compile": "MISSED"
+      },
+      {
+        "id": "N06_mutate_let",
+        "label": "Reassigning an immutable binding",
+        "kodo": "E3021",
+        "tsc_default": "CAUGHT",
+        "tsc_strict": "CAUGHT",
+        "python_py_compile": "MISSED"
+      },
+      {
+        "id": "N07_pure_calls_io",
+        "label": "Pure function performing I/O side effect",
+        "kodo": "E3040",
+        "tsc_default": "MISSED",
+        "tsc_strict": "MISSED",
+        "python_py_compile": "MISSED"
+      },
+      {
+        "id": "N08_heterogeneous_list",
+        "label": "Mixing Int and Str in inferred list literal",
+        "kodo": "E3010",
+        "tsc_default": "MISSED",
+        "tsc_strict": "MISSED",
+        "python_py_compile": "MISSED"
+      },
+      {
+        "id": "N09_mut_capture_closure",
+        "label": "Lambda capturing outer mutable variable",
+        "kodo": "E3025",
+        "tsc_default": "MISSED",
+        "tsc_strict": "MISSED",
+        "python_py_compile": "MISSED"
+      },
+      {
+        "id": "N10_wrong_field_access",
+        "label": "Accessing misspelled struct field",
+        "kodo": "E3001",
+        "tsc_default": "CAUGHT",
+        "tsc_strict": "CAUGHT",
+        "python_py_compile": "MISSED"
+      },
+      {
+        "id": "N11_bad_try_return",
+        "label": "Propagating ? error into incompatible return type",
+        "kodo": "E3036",
+        "tsc_default": "MISSED",
+        "tsc_strict": "MISSED",
+        "python_py_compile": "MISSED"
+      },
+      {
+        "id": "N12_bare_index_oob",
+        "label": "Unchecked out-of-bounds bare list indexing",
+        "kodo": "E2001",
+        "tsc_default": "MISSED",
+        "tsc_strict": "CAUGHT",
+        "python_py_compile": "MISSED"
+      }
+    ]
+  }
+}

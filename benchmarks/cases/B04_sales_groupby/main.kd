@@ -1,0 +1,35 @@
+struct Sale {
+  cat: Str
+  amt: Int
+}
+
+struct CatSum {
+  cat: Str
+  total: Int
+}
+
+fn top_sales(sales: List[Sale]) -> List[CatSum] {
+  let empty: Map[Str, Int] = #{}
+  let grouped = sales
+    |> List.filter(fn(s) => s.amt > 0)
+    |> List.fold(empty, fn(acc, s) => {
+      let prev = match Map.get(acc, s.cat) { Some(v) => v, None => 0 }
+      Map.set(acc, s.cat, prev + s.amt)
+    })
+  Map.entries(grouped)
+    |> List.map(fn(e) => CatSum(cat: e.key, total: e.val))
+    |> List.sort_by(fn(r) => -r.total)
+}
+
+fn main() !io {
+  let rows = [
+    Sale(cat: "Coffee", amt: 45000),
+    Sale(cat: "Tea", amt: 0),
+    Sale(cat: "Coffee", amt: 55000),
+    Sale(cat: "Bakery", amt: 120000),
+    Sale(cat: "Tea", amt: 35000),
+  ]
+  for r in top_sales(rows) {
+    Io.println("{r.cat}: {r.total}")
+  }
+}

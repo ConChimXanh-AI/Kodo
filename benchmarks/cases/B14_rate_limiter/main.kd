@@ -1,0 +1,27 @@
+struct Limiter {
+  window_ms: Int
+  limit: Int
+  stamps: List[Int]
+}
+
+fn check_rate(lim: Limiter, now_ms: Int) -> Result[Limiter, Str] {
+  let cutoff = now_ms - lim.window_ms
+  let active = List.filter(lim.stamps, fn(t) => t > cutoff)
+  if List.len(active) >= lim.limit {
+    ret Err("rate_limited")
+  }
+  Ok(lim with (stamps: List.push(active, now_ms)))
+}
+
+fn main() !io {
+  mut lim = Limiter(window_ms: 1000, limit: 2, stamps: [])
+  for ts in [100, 400, 800, 1200] {
+    match check_rate(lim, ts) {
+      Ok(next_lim) => {
+        lim = next_lim
+        Io.println("{ts}:ALLOW")
+      },
+      Err(e) => { Io.println("{ts}:DENY:{e}") },
+    }
+  }
+}

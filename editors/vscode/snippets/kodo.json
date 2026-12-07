@@ -1,0 +1,155 @@
+{
+  "Function": {
+    "prefix": "fn",
+    "body": [
+      "fn ${1:name}(${2:param}: ${3:Int}) -> ${4:Int} {",
+      "\t${0:ret 0}",
+      "}"
+    ],
+    "description": "Define a pure Kodo function"
+  },
+  "Function with IO effect": {
+    "prefix": "fnio",
+    "body": [
+      "fn ${1:name}(${2:param}: ${3:Str}) !io -> ${4:Unit} {",
+      "\t${0:Io.println(param)}",
+      "}"
+    ],
+    "description": "Define a Kodo function with the !io effect"
+  },
+  "Main entrypoint": {
+    "prefix": "main",
+    "body": [
+      "fn main() !io {",
+      "\t${0:Io.println(\"hello kodo\")}",
+      "}"
+    ],
+    "description": "Define the main entrypoint"
+  },
+  "Struct": {
+    "prefix": "struct",
+    "body": [
+      "struct ${1:Name} {",
+      "\t${2:field}: ${3:Str}",
+      "}"
+    ],
+    "description": "Define an immutable Kodo struct"
+  },
+  "Enum": {
+    "prefix": "enum",
+    "body": [
+      "enum ${1:Status} {",
+      "\t${2:Pending}",
+      "\t${3:Ready}(${4:Int})",
+      "}"
+    ],
+    "description": "Define an algebraic enum"
+  },
+  "Match expression": {
+    "prefix": "match",
+    "body": [
+      "match ${1:value} {",
+      "\t${2:Pattern} => ${3:expr},",
+      "\t_ => ${0:fallback}",
+      "}"
+    ],
+    "description": "Pattern match expression"
+  },
+  "Match Result": {
+    "prefix": "matchres",
+    "body": [
+      "match ${1:result} {",
+      "\tOk(${2:val}) => ${3:val},",
+      "\tErr(${4:err}) => ${0:err}",
+      "}"
+    ],
+    "description": "Exhaustive match on Result[T, E]"
+  },
+  "Match Option": {
+    "prefix": "matchopt",
+    "body": [
+      "match ${1:option} {",
+      "\tSome(${2:val}) => ${3:val},",
+      "\tNone => ${0:default_val}",
+      "}"
+    ],
+    "description": "Exhaustive match on Option[T]"
+  },
+  "If": {
+    "prefix": "if",
+    "body": [
+      "if ${1:cond} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "If block"
+  },
+  "If Else": {
+    "prefix": "ife",
+    "body": [
+      "if ${1:cond} {",
+      "\t${2}",
+      "} else {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "If-else expression or block"
+  },
+  "For in collection": {
+    "prefix": "for",
+    "body": [
+      "for ${1:item} in ${2:items} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Iterate over a collection"
+  },
+  "For in range": {
+    "prefix": "forr",
+    "body": [
+      "for ${1:i} in ${2:0}..${3:10} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "Iterate over a numeric range"
+  },
+  "While loop": {
+    "prefix": "while",
+    "body": [
+      "while ${1:cond} {",
+      "\t${0}",
+      "}"
+    ],
+    "description": "While loop"
+  },
+  "Immutable binding": {
+    "prefix": "let",
+    "body": "let ${1:name} = ${0:value}",
+    "description": "Immutable let binding"
+  },
+  "Mutable binding": {
+    "prefix": "mut",
+    "body": "mut ${1:name} = ${0:value}",
+    "description": "Mutable binding"
+  },
+  "Pipe operator": {
+    "prefix": "pipe",
+    "body": "|> ${1:fn_call}(${0})",
+    "description": "Chain expression with pipe operator"
+  },
+  "Ok Result": {
+    "prefix": "ok",
+    "body": "Ok(${0:value})",
+    "description": "Construct Ok(value)"
+  },
+  "Err Result": {
+    "prefix": "err",
+    "body": "Err(${0:error})",
+    "description": "Construct Err(error)"
+  },
+  "Map literal": {
+    "prefix": "map",
+    "body": "#{ \"${1:key}\": ${0:value} }",
+    "description": "Construct an immutable Map literal"
+  }
+}

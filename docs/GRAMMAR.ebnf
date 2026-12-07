@@ -1,0 +1,234 @@
+(* ========================================================================== *)
+(* Kodo v0.1 Official Grammar (LL(2), Left-Recursion-Free EBNF)               *)
+(* File: docs/GRAMMAR.ebnf                                                    *)
+(* ========================================================================== *)
+
+(* -------------------------------------------------------------------------- *)
+(* 1. LEXER & AUTOMATIC NEWLINE SUPPRESSION                                   *)
+(* -------------------------------------------------------------------------- *)
+(*
+  Token stream transformations applied by the Lexer before Parsing:
+  1. Whitespace (' ', '\t', '\r') and comments ('// ...', nested '/* ... */')
+     are skipped.
+  2. Delimiter stack (for '(' and '['):
+     - While top of stack is '(' or '[', NEWLINE tokens are SUPPRESSED.
+     - While top of stack is '{' or empty (top-level), NEWLINE is EMITTED
+       subject to continuation rules below.
+  3. Trailing continuation suppression:
+     - NEWLINE immediately following any of:
+       '=' | '+=' | '-=' | '*=' | '/=' | '=>' | '->' | ',' | '.' | '|>'
+       | ':' | '+' | '-' | '*' | '/' | 'div' | '%' | '==' | '!=' | '<' | '<='
+       | '>' | '>=' | '..' | '..=' | 'and' | 'or' | 'not'
+       is SUPPRESSED.
+  4. Leading continuation suppression:
+     - NEWLINE immediately preceding '|>', '.', or 'else' is SUPPRESSED.
+  5. Adjacent NEWLINE tokens are collapsed into a single SEP token.
+  6. String interpolation:
+     - "hello {expr}!" emits:
+       STR_START("hello ") <tokens of expr> STR_END("!")
+     - Multi-interpolation "a{x}b{y}c" emits:
+       STR_START("a") <x> STR_MID("b") <y> STR_END("c")
+     - Plain string "abc" emits: STR_LIT("abc").
+  7. No-newline restrictions (enforced by Lexer/Parser):
+     - A NEWLINE between 'ret' and a following token ends the 'ret' statement
+       with Unit (e.g., `ret\nx` parses `ret` followed by `x`).
+     - Callee and '(' must be on the same line for CallExpr.
+*)
+
+(* -------------------------------------------------------------------------- *)
+(* 2. PROGRAM & TOP-LEVEL DECLARATIONS                                        *)
+(* -------------------------------------------------------------------------- *)
+
+Program       = { SEP } { ImportDecl SEP+ } { TopDecl SEP+ } [ TopDecl ] { SEP } EOF ;
+
+SEP           = NEWLINE | ';' ;
+
+ImportDecl    = 'import' STR_LIT ( '{' IdentList '}' | 'as' IDENT ) ;
+IdentList     = ANY_IDENT { ',' ANY_IDENT } [ ',' ] ;
+ANY_IDENT     = IDENT | UPPER_IDENT ;
+
+TopDecl       = [ 'pub' ] ( FnDecl | StructDecl | EnumDecl | TypeAlias | LetStmt ) ;
+
+FnDecl        = 'fn' IDENT '(' [ ParamList ] ')' [ '->' TypeExpr ] [ '!' 'io' ]
+                ( Block | '=' Expr ) ;
+ParamList     = Param { ',' Param } [ ',' ] ;
+Param         = IDENT ':' TypeExpr ;
+
+StructDecl    = 'struct' UPPER_IDENT '{' { SEP } [ FieldList ] { SEP } '}' ;
+FieldList     = FieldDef { ( ',' | SEP+ ) { SEP } FieldDef } [ ',' ] ;
+FieldDef      = IDENT ':' TypeExpr ;
+
+EnumDecl      = 'enum' UPPER_IDENT '{' { SEP } [ VariantList ] { SEP } '}' ;
+VariantList   = VariantDef { ( ',' | SEP+ ) { SEP } VariantDef } [ ',' ] ;
+VariantDef    = UPPER_IDENT [ '(' [ FieldList ] ')' ] ;
+
+TypeAlias     = 'type' UPPER_IDENT '=' TypeExpr ;
+
+(* -------------------------------------------------------------------------- *)
+(* 3. TYPE EXPRESSIONS                                                        *)
+(* -------------------------------------------------------------------------- *)
+
+TypeExpr      = FnType
+              | NamedType
+              | '(' ')' ;   (* Unit type literal *)
+
+FnType        = 'fn' '(' [ TypeList ] ')' '->' TypeExpr [ '!' 'io' ] ;
+NamedType     = UPPER_IDENT [ '[' TypeList ']' ] ;
+TypeList      = TypeExpr { ',' TypeExpr } [ ',' ] ;
+
+(* -------------------------------------------------------------------------- *)
+(* 4. BLOCKS & STATEMENTS                                                     *)
+(* -------------------------------------------------------------------------- *)
+
+Block         = '{' { SEP } [ StmtList ] { SEP } '}' ;
+StmtList      = Stmt { SEP+ Stmt } ;
+
+Stmt          = LetStmt
+              | MutStmt
+              | ForStmt
+              | WhileStmt
+              | RetStmt
+              | 'break'
+              | 'continue'
+              | AssignOrExprStmt ;
+
+LetStmt       = 'let' IDENT [ ':' TypeExpr ] '=' Expr ;
+MutStmt       = 'mut' IDENT [ ':' TypeExpr ] '=' Expr ;
+
+ForStmt       = 'for' IDENT 'in' ExprNoBrace Block ;
+WhileStmt     = 'while' ExprNoBrace Block ;
+RetStmt       = 'ret' [ ExprSameLine ] ;
+
+(* LL(2): inspect LA(1)=IDENT and LA(2) in AssignOp before falling back to Expr *)
+AssignOrExprStmt
+              = IDENT AssignOp Expr
+              | Expr ;
+
+AssignOp      = '=' | '+=' | '-=' | '*=' | '/=' ;
+
+(* -------------------------------------------------------------------------- *)
+(* 5. EXPRESSIONS (11 PRECEDENCE LEVELS, LEFT-FACTORED)                       *)
+(* -------------------------------------------------------------------------- *)
+(*
+  Header Restriction (LL(1) Header-Block Separation):
+  Inside `if <ExprNoBrace> {`, `while <ExprNoBrace> {`, `for x in <ExprNoBrace> {`,
+  and `match <ExprNoBrace> {`, standalone Block expressions `{ ... }` are
+  disallowed in PrimaryExpr so '{' unambiguously starts the control-flow body.
+  Map literals use '#{' and remain valid everywhere.
+*)
+
+Expr          = PipeExpr ;
+ExprNoBrace   = PipeExpr ;  (* parsed with allowBracePrimary = false *)
+
+PipeExpr      = OrExpr { '|>' OrExpr } ;
+OrExpr        = AndExpr { 'or' AndExpr } ;
+AndExpr       = EqExpr { 'and' EqExpr } ;
+EqExpr        = CmpExpr { ( '==' | '!=' ) CmpExpr } ;
+CmpExpr       = RangeExpr { ( '<' | '<=' | '>' | '>=' ) RangeExpr } ;
+RangeExpr     = AddExpr [ ( '..' | '..=' ) AddExpr ] ;
+AddExpr       = MulExpr { ( '+' | '-' ) MulExpr } ;
+MulExpr       = UnaryExpr { ( '*' | '/' | 'div' | '%' ) UnaryExpr } ;
+UnaryExpr     = ( '-' | 'not' ) UnaryExpr
+              | PostfixExpr ;
+
+PostfixExpr   = PrimaryExpr { PostfixOp } ;
+PostfixOp     = '(' [ ArgList ] ')'           (* Call or Struct/Variant ctor; same line *)
+              | '.' IDENT                     (* Field or Module/Method access *)
+              | '?'                           (* Result/Option propagation *)
+              | 'with' '(' NamedArgList ')' ; (* Immutable struct clone-update *)
+
+ArgList       = Arg { ',' Arg } [ ',' ] ;
+(* LL(2): LA(1)=IDENT and LA(2)=':' selects NamedArg *)
+Arg           = IDENT ':' Expr
+              | Expr ;
+
+NamedArgList  = NamedArg { ',' NamedArg } [ ',' ] ;
+NamedArg      = IDENT ':' Expr ;
+
+(* -------------------------------------------------------------------------- *)
+(* 6. PRIMARY EXPRESSIONS                                                     *)
+(* -------------------------------------------------------------------------- *)
+
+PrimaryExpr   = INT_LIT
+              | FLOAT_LIT
+              | STR_LIT
+              | InterpStr
+              | 'true'
+              | 'false'
+              | '(' [ Expr ] ')'              (* '()' = Unit, '(Expr)' = grouping *)
+              | ListLit
+              | MapLit
+              | LambdaExpr
+              | IfExpr
+              | MatchExpr
+              | Block                         (* disallowed when allowBracePrimary=false *)
+              | IDENT
+              | UPPER_IDENT ;
+
+InterpStr     = STR_START Expr { STR_MID Expr } STR_END ;
+
+ListLit       = '[' [ Expr { ',' Expr } [ ',' ] ] ']' ;
+MapLit        = '#{' [ MapEntry { ',' MapEntry } [ ',' ] ] '}' ;
+MapEntry      = Expr ':' Expr ;
+
+LambdaExpr    = 'fn' '(' [ LambdaParams ] ')' [ '->' TypeExpr ] [ '!' 'io' ]
+                '=>' ( Block | Expr ) ;
+LambdaParams  = LambdaParam { ',' LambdaParam } [ ',' ] ;
+LambdaParam   = IDENT [ ':' TypeExpr ] ;
+
+IfExpr        = 'if' ExprNoBrace Block { 'else' ( IfExpr | Block ) } ;
+
+MatchExpr     = 'match' ExprNoBrace '{' { SEP } [ MatchArmList ] { SEP } '}' ;
+MatchArmList  = MatchArm { ( ',' | SEP+ ) { SEP } MatchArm } [ ',' ] ;
+MatchArm      = Pattern [ 'if' Expr ] '=>' Expr ;
+
+(* -------------------------------------------------------------------------- *)
+(* 7. PATTERNS                                                                *)
+(* -------------------------------------------------------------------------- *)
+
+Pattern       = '_'
+              | INT_LIT
+              | FLOAT_LIT
+              | '-' ( INT_LIT | FLOAT_LIT )
+              | STR_LIT
+              | 'true'
+              | 'false'
+              | ConstructorPattern
+              | IDENT ;
+
+(* Covers Enum Variants (Ok, Err, Some, None, Paid) & Struct patterns (User) *)
+ConstructorPattern
+              = UPPER_IDENT [ '(' [ PatternArgList ] ')' ] ;
+PatternArgList
+              = PatternArg { ',' PatternArg } [ ',' ] ;
+(* LL(2): LA(1)=IDENT and LA(2)=':' binds named field pattern *)
+PatternArg    = IDENT ':' Pattern
+              | Pattern ;
+
+(* -------------------------------------------------------------------------- *)
+(* 8. LEXICAL TERMINALS                                                       *)
+(* -------------------------------------------------------------------------- *)
+
+IDENT         = /[a-z_][a-zA-Z0-9_]*/ (excluding reserved keywords) ;
+UPPER_IDENT   = /[A-Z][a-zA-Z0-9_]*/ ;
+INT_LIT       = /[0-9]+(_[0-9]+)*/ ;
+FLOAT_LIT     = /[0-9]+(_[0-9]+)*\.[0-9]+(_[0-9]+)*/ ;
+STR_LIT       = '"' { /[^"\\{\n]/ | ESCAPE } '"' ;
+ESCAPE        = '\\' ( '"' | '\\' | 'n' | 'r' | 't' | '{' | '}' ) ;
+
+(* -------------------------------------------------------------------------- *)
+(* 9. LL(2) VERIFICATION SUMMARY                                              *)
+(* -------------------------------------------------------------------------- *)
+(*
+  - Maximum lookahead required: k = 2, at exactly 3 unambiguous points:
+    1. AssignOrExprStmt : LA(1) = IDENT, LA(2) in {'=', '+=', '-=', '*=', '/='}
+    2. Arg (in Call)    : LA(1) = IDENT, LA(2) = ':' -> NamedArg
+    3. PatternArg       : LA(1) = IDENT, LA(2) = ':' -> Named field pattern
+  - All other productions are strictly LL(1):
+    * MapLit ('#{') vs Block ('{')
+    * Header conditions ('ExprNoBrace') cannot start a trailing Block
+    * 'with' is a keyword, so 'expr with (...)' never collides with calls
+    * 'fn' at statement/expr level followed by '(' is LambdaExpr; at top-level
+      followed by IDENT is FnDecl
+  - Zero backtracking, zero left-recursion.
+*)

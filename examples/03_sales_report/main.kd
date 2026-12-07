@@ -1,0 +1,43 @@
+struct Order {
+  id: Int
+  category: Str
+  amount: Int
+}
+
+struct CategoryTotal {
+  category: Str
+  total: Int
+}
+
+fn summarize(orders: List[Order]) -> List[CategoryTotal] {
+  let empty: Map[Str, Int] = #{}
+  let grouped = orders
+    |> List.filter(fn(o) => o.amount > 0)
+    |> List.fold(empty, fn(acc, o) => {
+      let prev = match Map.get(acc, o.category) {
+        Some(v) => v,
+        None => 0,
+      }
+      Map.set(acc, o.category, prev + o.amount)
+    })
+
+  Map.entries(grouped)
+    |> List.map(fn(e) => CategoryTotal(category: e.key, total: e.val))
+    |> List.sort_by(fn(item) => -item.total)
+}
+
+fn main() !io {
+  let orders = [
+    Order(id: 1, category: "Coffee", amount: 45000),
+    Order(id: 2, category: "Tea", amount: 0),
+    Order(id: 3, category: "Coffee", amount: 55000),
+    Order(id: 4, category: "Bakery", amount: 120000),
+    Order(id: 5, category: "Tea", amount: 35000),
+    Order(id: 6, category: "Bakery", amount: -10000),
+  ]
+
+  let report = summarize(orders)
+  for row in report {
+    Io.println("{row.category}: {row.total}")
+  }
+}

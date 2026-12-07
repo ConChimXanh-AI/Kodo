@@ -1,0 +1,26 @@
+fn fib(n: Int) -> Int {
+  if n <= 1 {
+    ret n
+  }
+  mut a = 0
+  mut b = 1
+  for _ in 2..=n {
+    let next = a + b
+    a = b
+    b = next
+  }
+  b
+}
+
+fn parity_tag(v: Int) -> Str = match v % 2 {
+  0 => "even",
+  _ => "odd",
+}
+
+fn main() !io {
+  for i in 0..=10 {
+    let val = fib(i)
+    let tag = parity_tag(val)
+    Io.println("fib({i}) = {val} [{tag}]")
+  }
+}

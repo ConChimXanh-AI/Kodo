@@ -1,0 +1,27 @@
+enum Discount {
+  NoneDisc
+  Percent(rate: Float)
+  FlatMin(amount: Float, min_spend: Float)
+}
+
+struct LineItem {
+  qty: Int
+  price: Float
+}
+
+fn apply_discount(sub: Float, d: Discount) -> Float = match d {
+  NoneDisc => sub,
+  Percent(rate) if rate > 0.0 and rate <= 0.5 => sub * (1.0 - rate),
+  Percent(_) => sub,
+  FlatMin(amt, min_s) if sub >= min_s => sub - amt,
+  FlatMin(_, _) => sub,
+}
+
+fn main() !io {
+  let cart = [LineItem(qty: 2, price: 75.0), LineItem(qty: 1, price: 50.0)]
+  let sub = List.fold(cart, 0.0, fn(acc, it) => acc + Float(it.qty) * it.price)
+  let t1 = apply_discount(sub, Percent(rate: 0.25))
+  let t2 = apply_discount(sub, FlatMin(amount: 30.0, min_spend: 150.0))
+  let t3 = apply_discount(sub, FlatMin(amount: 30.0, min_spend: 300.0))
+  Io.println("sub={sub} p25={t1} f150={t2} f300={t3}")
+}

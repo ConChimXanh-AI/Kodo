@@ -1,0 +1,261 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Kodo",
+  "scopeName": "source.kodo",
+  "fileTypes": [
+    "kd"
+  ],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#expressions"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.kodo",
+          "match": "//.*$"
+        },
+        {
+          "include": "#block-comment"
+        }
+      ]
+    },
+    "block-comment": {
+      "name": "comment.block.kodo",
+      "begin": "/\\*",
+      "end": "\\*/",
+      "patterns": [
+        {
+          "include": "#block-comment"
+        }
+      ]
+    },
+    "expressions": {
+      "patterns": [
+        {
+          "include": "#comments"
+        },
+        {
+          "include": "#strings"
+        },
+        {
+          "include": "#effects"
+        },
+        {
+          "include": "#keywords"
+        },
+        {
+          "include": "#constants"
+        },
+        {
+          "include": "#numbers"
+        },
+        {
+          "include": "#functions"
+        },
+        {
+          "include": "#types"
+        },
+        {
+          "include": "#operators"
+        },
+        {
+          "include": "#punctuation"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.kodo",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.kodo",
+          "match": "\\\\[\"\\\\nrt{}]"
+        },
+        {
+          "name": "invalid.illegal.escape.kodo",
+          "match": "\\\\."
+        },
+        {
+          "include": "#interpolation"
+        }
+      ]
+    },
+    "interpolation": {
+      "name": "meta.embedded.line.kodo",
+      "begin": "\\{",
+      "beginCaptures": {
+        "0": {
+          "name": "punctuation.section.interpolation.begin.kodo"
+        }
+      },
+      "end": "\\}",
+      "endCaptures": {
+        "0": {
+          "name": "punctuation.section.interpolation.end.kodo"
+        }
+      },
+      "patterns": [
+        {
+          "include": "#interpolation-braces"
+        },
+        {
+          "include": "#expressions"
+        }
+      ]
+    },
+    "interpolation-braces": {
+      "begin": "\\{",
+      "end": "\\}",
+      "patterns": [
+        {
+          "include": "#interpolation-braces"
+        },
+        {
+          "include": "#expressions"
+        }
+      ]
+    },
+    "effects": {
+      "patterns": [
+        {
+          "name": "storage.modifier.effect.kodo",
+          "match": "!io\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.kodo",
+          "match": "\\b(if|else|match|for|in|while|break|continue|ret)\\b"
+        },
+        {
+          "name": "keyword.declaration.kodo",
+          "match": "\\b(fn|let|mut|struct|enum|type|pub|import|as|with)\\b"
+        },
+        {
+          "name": "keyword.operator.word.kodo",
+          "match": "\\b(and|or|not|div)\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.kodo",
+          "match": "\\b(true|false)\\b"
+        },
+        {
+          "name": "constant.language.constructor.kodo",
+          "match": "\\b(None|Some|Ok|Err)\\b"
+        }
+      ]
+    },
+    "numbers": {
+      "patterns": [
+        {
+          "name": "constant.numeric.float.kodo",
+          "match": "\\b[0-9]+(?:_[0-9]+)*\\.[0-9]+(?:_[0-9]+)*\\b"
+        },
+        {
+          "name": "constant.numeric.integer.kodo",
+          "match": "\\b[0-9]+(?:_[0-9]+)*\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "match": "\\b(fn)\\s+([a-z_][a-zA-Z0-9_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.declaration.kodo"
+            },
+            "2": {
+              "name": "entity.name.function.kodo"
+            }
+          }
+        },
+        {
+          "name": "entity.name.function.call.kodo",
+          "match": "\\b([a-z_][a-zA-Z0-9_]*)(?=\\s*\\()"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "support.type.builtin.kodo",
+          "match": "\\b(Int|Float|Str|Bool|Unit|JsonVal|List|Map|Option|Result|Entry|Io|Time|Http|Json|Math)\\b"
+        },
+        {
+          "name": "entity.name.type.kodo",
+          "match": "\\b[A-Z][a-zA-Z0-9_]*\\b"
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.pipe.kodo",
+          "match": "\\|>"
+        },
+        {
+          "name": "keyword.operator.arrow.kodo",
+          "match": "->|=>"
+        },
+        {
+          "name": "keyword.operator.range.kodo",
+          "match": "\\.\\.=|\\.\\."
+        },
+        {
+          "name": "punctuation.section.map.begin.kodo",
+          "match": "#\\{"
+        },
+        {
+          "name": "keyword.operator.assignment.compound.kodo",
+          "match": "\\+=|-=|\\*=|/="
+        },
+        {
+          "name": "keyword.operator.comparison.kodo",
+          "match": "==|!=|<=|>=|<|>"
+        },
+        {
+          "name": "keyword.operator.try.kodo",
+          "match": "\\?"
+        },
+        {
+          "name": "keyword.operator.arithmetic.kodo",
+          "match": "[+\\-*/%=]"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.section.braces.kodo",
+          "match": "[{}]"
+        },
+        {
+          "name": "punctuation.section.brackets.kodo",
+          "match": "[\\[\\]]"
+        },
+        {
+          "name": "punctuation.section.parens.kodo",
+          "match": "[()]"
+        },
+        {
+          "name": "punctuation.separator.delimiter.kodo",
+          "match": "[,:.]"
+        }
+      ]
+    }
+  }
+}

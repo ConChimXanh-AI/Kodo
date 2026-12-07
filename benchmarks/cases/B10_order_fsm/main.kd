@@ -1,0 +1,52 @@
+enum State {
+  Draft
+  Paid(amt: Int)
+  Shipped(code: Str)
+  Cancelled(why: Str)
+}
+
+enum Event {
+  Pay(amt: Int)
+  Ship(code: Str)
+  Cancel(why: Str)
+}
+
+fn step(st: State, ev: Event) -> Result[State, Str] {
+  match st {
+    Draft => match ev {
+      Pay(a) if a > 0 => Ok(Paid(amt: a)),
+      Pay(_) => Err("bad amount"),
+      Cancel(w) => Ok(Cancelled(why: w)),
+      Ship(_) => Err("unpaid"),
+    },
+    Paid(_) => match ev {
+      Ship(c) if Str.len(c) > 0 => Ok(Shipped(code: c)),
+      Ship(_) => Err("empty code"),
+      Cancel(w) => Ok(Cancelled(why: w)),
+      Pay(_) => Err("already paid"),
+    },
+    Shipped(_) => Err("already shipped"),
+    Cancelled(_) => Err("already cancelled"),
+  }
+}
+
+fn run_flow(evs: List[Event]) -> Str {
+  mut cur = Draft
+  for ev in evs {
+    match step(cur, ev) {
+      Ok(nxt) => { cur = nxt },
+      Err(e) => { ret "ERR:{e}" },
+    }
+  }
+  match cur {
+    Draft => "Draft",
+    Paid(a) => "Paid({a})",
+    Shipped(c) => "Shipped({c})",
+    Cancelled(w) => "Cancelled({w})",
+  }
+}
+
+fn main() !io {
+  Io.println(run_flow([Pay(amt: 100), Ship(code: "VN-1")]))
+  Io.println(run_flow([Ship(code: "VN-2")]))
+}

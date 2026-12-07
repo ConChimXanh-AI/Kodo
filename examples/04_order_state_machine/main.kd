@@ -1,0 +1,63 @@
+enum OrderState {
+  Draft
+  Paid(amount: Int)
+  Shipped(code: Str)
+  Cancelled(reason: Str)
+}
+
+enum OrderEvent {
+  Pay(amount: Int)
+  Ship(code: Str)
+  Cancel(reason: Str)
+}
+
+fn transition(state: OrderState, ev: OrderEvent) -> Result[OrderState, Str] {
+  match state {
+    Draft => match ev {
+      Pay(amount) if amount > 0 => Ok(Paid(amount: amount)),
+      Pay(_) => Err("payment amount must be positive"),
+      Cancel(reason) => Ok(Cancelled(reason: reason)),
+      Ship(_) => Err("cannot ship unpaid draft order"),
+    },
+    Paid(_) => match ev {
+      Ship(code) if Str.len(code) > 0 => Ok(Shipped(code: code)),
+      Ship(_) => Err("tracking code cannot be empty"),
+      Cancel(reason) => Ok(Cancelled(reason: reason)),
+      Pay(_) => Err("order is already paid"),
+    },
+    Shipped(code) => Err("order already shipped ({code})"),
+    Cancelled(reason) => Err("order already cancelled ({reason})"),
+  }
+}
+
+fn show_state(s: OrderState) -> Str = match s {
+  Draft => "Draft",
+  Paid(amount) => "Paid({amount})",
+  Shipped(code) => "Shipped({code})",
+  Cancelled(reason) => "Cancelled({reason})",
+}
+
+fn apply_events(start: OrderState, events: List[OrderEvent]) -> Result[OrderState, Str] {
+  mut cur = start
+  for ev in events {
+    cur = transition(cur, ev)?
+  }
+  Ok(cur)
+}
+
+fn main() !io {
+  let happy = [Pay(amount: 250000), Ship(code: "VN-8801")]
+  let invalid = [Ship(code: "VN-9999")]
+
+  let r1 = match apply_events(Draft, happy) {
+    Ok(s) => "Flow 1 OK: {show_state(s)}",
+    Err(e) => "Flow 1 ERR: {e}",
+  }
+  let r2 = match apply_events(Draft, invalid) {
+    Ok(s) => "Flow 2 OK: {show_state(s)}",
+    Err(e) => "Flow 2 ERR: {e}",
+  }
+
+  Io.println(r1)
+  Io.println(r2)
+}

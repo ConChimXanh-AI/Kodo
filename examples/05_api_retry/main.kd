@@ -1,0 +1,41 @@
+fn mock_http_get(url: Str, attempt: Int) -> Result[Str, Str] !io {
+  Io.println("GET {url} (attempt {attempt})")
+  if attempt == 1 {
+    ret Err("timeout")
+  }
+  if attempt == 2 {
+    ret Err("503 service unavailable")
+  }
+  Ok("\{\"status\":\"ok\",\"items\":3\}")
+}
+
+fn fetch_with_retry(url: Str, max_attempts: Int) -> Result[Str, Str] !io {
+  mut attempt = 1
+  mut last_err = "unknown"
+  while attempt <= max_attempts {
+    match mock_http_get(url, attempt) {
+      Ok(body) => {
+        ret Ok(body)
+      },
+      Err(msg) => {
+        last_err = msg
+        if attempt < max_attempts {
+          let delay_ms = attempt * 0
+          Io.println("Retry after error '{msg}' (sleep {delay_ms}ms)")
+          Time.sleep_ms(delay_ms)
+        }
+      },
+    }
+    attempt += 1
+  }
+  Err("exhausted {max_attempts} attempts: {last_err}")
+}
+
+fn main() !io {
+  let url = "https://api.kodo.dev/v1/orders"
+  let outcome = match fetch_with_retry(url, 3) {
+    Ok(payload) => "SUCCESS: {payload}",
+    Err(reason) => "FAILED: {reason}",
+  }
+  Io.println(outcome)
+}

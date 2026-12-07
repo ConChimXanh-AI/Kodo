@@ -1,0 +1,30 @@
+struct User {
+  name: Str
+  age: Int
+  email: Option[Str]
+}
+
+fn validate_user(raw: Str) -> Result[User, Str] {
+  let doc = Json.parse(raw)?
+  let name = Str.trim(Json.get_str(doc, "name")?)
+  let age = Json.get_int(doc, "age")?
+  let email = Json.get_opt_str(doc, "email")?
+  if Str.len(name) == 0 { ret Err("empty name") }
+  if age < 0 or age > 150 { ret Err("bad age") }
+  Ok(User(name: name, age: age, email: email))
+}
+
+fn main() !io {
+  let inputs = [
+    "\{\"name\":\"An\",\"age\":22,\"email\":\"a@b.c\"\}",
+    "\{\"age\":18\}",
+    "\{\"name\":\"Bo\",\"age\":-1\}",
+  ]
+  for raw in inputs {
+    let msg = match validate_user(raw) {
+      Ok(u) => match u.email { Some(e) => "OK:{u.name}:{e}", None => "OK:{u.name}:none" },
+      Err(e) => "ERR:{e}",
+    }
+    Io.println(msg)
+  }
+}

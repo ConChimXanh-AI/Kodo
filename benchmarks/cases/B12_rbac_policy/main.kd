@@ -1,0 +1,31 @@
+enum Role { Admin, Editor, Viewer }
+enum Action { Read, Write, Delete }
+
+struct Ctx {
+  user_id: Int
+  owner_id: Int
+  role: Role
+  locked: Bool
+}
+
+fn can_do(c: Ctx, act: Action) -> Bool {
+  match c.role {
+    Admin => true,
+    Editor => match act {
+      Read => true,
+      Write => not c.locked and c.user_id == c.owner_id,
+      Delete => false,
+    },
+    Viewer => match act {
+      Read => true,
+      Write => false,
+      Delete => false,
+    },
+  }
+}
+
+fn main() !io {
+  let c1 = Ctx(user_id: 7, owner_id: 7, role: Editor, locked: false)
+  let c2 = c1 with (locked: true)
+  Io.println("{can_do(c1, Write)}|{can_do(c2, Write)}|{can_do(c1, Delete)}")
+}

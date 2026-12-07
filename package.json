@@ -1,0 +1,57 @@
+{
+  "name": "kodo-lang",
+  "version": "0.1.0",
+  "description": "AI-Native typed programming language compiling cleanly to TypeScript/JS and Python with 100% parity",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "bin": {
+    "kodo": "./dist/cli/main.js",
+    "kodo-lsp": "./dist/lsp/server.js"
+  },
+  "exports": {
+    ".": "./dist/typecheck/checker.js",
+    "./cli": "./dist/cli/main.js",
+    "./lsp": "./dist/lsp/server.js"
+  },
+  "files": [
+    "dist/",
+    "ai-skill/",
+    "docs/SPEC.md",
+    "docs/GRAMMAR.ebnf",
+    "README.md",
+    "README.vi.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "check": "tsc --noEmit",
+    "build": "tsc",
+    "build:playground": "node scripts/build_playground.js",
+    "prepack": "npm run build",
+    "test": "node --test tests/*.test.js",
+    "bench": "node benchmarks/run_bench.js"
+  },
+  "keywords": [
+    "kodo",
+    "ai-native",
+    "compiler",
+    "transpiler",
+    "typescript",
+    "python"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ConChimXanh-AI/Kodo.git"
+  },
+  "homepage": "https://github.com/ConChimXanh-AI/Kodo#readme",
+  "bugs": {
+    "url": "https://github.com/ConChimXanh-AI/Kodo/issues"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "gpt-tokenizer": "^4.1.2",
+    "typescript": "^5.8.0"
+  }
+}

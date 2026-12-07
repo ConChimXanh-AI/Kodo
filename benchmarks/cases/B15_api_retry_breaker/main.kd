@@ -1,0 +1,28 @@
+fn mock_call(attempt: Int) -> Result[Str, Str] !io {
+  Io.println("call:{attempt}")
+  if attempt < 3 { ret Err("503") }
+  Ok("200:OK")
+}
+
+fn call_with_retry(max_tries: Int) -> Result[Str, Str] !io {
+  mut i = 1
+  mut fails = 0
+  while i <= max_tries {
+    match mock_call(i) {
+      Ok(body) => { ret Ok(body) },
+      Err(e) => {
+        fails += 1
+        if fails >= 2 and i == max_tries { ret Err("circuit_open:{e}") }
+        Time.sleep_ms(0)
+      },
+    }
+    i += 1
+  }
+  Err("exhausted")
+}
+
+fn main() !io {
+  let r1 = match call_with_retry(3) { Ok(v) => v, Err(e) => e }
+  let r2 = match call_with_retry(2) { Ok(v) => v, Err(e) => e }
+  Io.println("R1={r1}|R2={r2}")
+}

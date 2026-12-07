@@ -1,0 +1,31 @@
+fn parse_status(line: Str) -> Result[Int, Str] {
+  let parts = Str.split(line, "|")
+  let code_str = match parts.get(1) {
+    Some(s) => s,
+    None => { ret Err("missing status") },
+  }
+  Int.parse(code_str)
+}
+
+fn main() !io {
+  let logs = [
+    "GET|200|/home",
+    "POST|500|/api/pay",
+    "GET|404|/missing",
+    "BAD_LINE",
+    "GET|200|/items",
+  ]
+  mut total = 0
+  mut errs = 0
+  for line in logs {
+    match parse_status(line) {
+      Ok(code) => {
+        total += 1
+        if code >= 400 { errs += 1 }
+      },
+      Err(_) => {},
+    }
+  }
+  let rate = Float(errs) * 100.0 / Float(total)
+  Io.println("valid={total} errs={errs} rate={rate}")
+}

@@ -1,0 +1,42 @@
+struct User {
+  name: Str
+  age: Int
+  email: Option[Str]
+}
+
+fn validate_user(raw: Str) -> Result[User, Str] {
+  let doc = Json.parse(raw)?
+  let name = Json.get_str(doc, "name")?
+  let age = Json.get_int(doc, "age")?
+  let email = Json.get_opt_str(doc, "email")?
+  if Str.len(Str.trim(name)) == 0 {
+    ret Err("name must not be empty")
+  }
+  if age < 0 or age > 150 {
+    ret Err("age out of range: {age}")
+  }
+  Ok(User(name: Str.trim(name), age: age, email: email))
+}
+
+fn format_user(u: User) -> Str {
+  let mail = match u.email {
+    Some(e) => e,
+    None => "none",
+  }
+  "OK -> {u.name} (age={u.age}, email={mail})"
+}
+
+fn main() !io {
+  let payloads = [
+    "\{\"name\":\"An Nguyen\",\"age\":24,\"email\":\"an@kodo.dev\"\}",
+    "\{\"age\":30\}",
+    "\{\"name\":\"Binh\",\"age\":-3\}",
+  ]
+  for raw in payloads {
+    let line = match validate_user(raw) {
+      Ok(u) => format_user(u),
+      Err(msg) => "ERR -> {msg}",
+    }
+    Io.println(line)
+  }
+}

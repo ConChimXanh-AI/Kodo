@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Kodo v0.1 Playground — AI-Native Language</title>
+    <style>
+      :root { --bg: #0f1419; --surface: #161d24; --text: #e6edf3; --primary: #0f766e; }
+      @media (max-width: 768px) { .app-shell { min-height: 100dvh; } }
+    </style>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-group">
+          <span class="brand-mark" aria-hidden="true">KD</span>
+          <div class="brand-text">
+            <h1 class="brand-title">Kodo Playground <span class="badge-ver">v0.1</span></h1>
+            <p class="brand-sub">Typed · Zero-Null · TypeScript &amp; Python Parity in Browser</p>
+          </div>
+        </div>
+
+        <div class="toolbar" role="toolbar" aria-label="Playground actions">
+          <label class="sr-only" for="exampleSelect">Select example</label>
+          <select id="exampleSelect" class="control-select" aria-label="Select Kodo example">
+            <option value="">Loading examples…</option>
+          </select>
+
+          <button id="btnFormat" type="button" class="btn btn-secondary">Format</button>
+          <button id="btnCopySource" type="button" class="btn btn-secondary">Copy .kd</button>
+          <button id="btnShare" type="button" class="btn btn-secondary">Share Link</button>
+          <button
+            id="btnTheme"
+            type="button"
+            class="btn btn-secondary"
+            aria-label="Toggle color theme"
+          >
+            Light Mode
+          </button>
+          <button id="btnRun" type="button" class="btn btn-primary">Run Code</button>
+        </div>
+      </header>
+
+      <div class="status-bar" role="status" aria-live="polite">
+        <span id="statusBadge" class="status-pill status-ok">Ready</span>
+        <span id="statusMeta" class="status-meta">0 errors · 0 chars</span>
+      </div>
+
+      <nav class="mobile-pane-tabs" aria-label="Switch playground view">
+        <button type="button" class="mobile-tab is-active" data-mobile-pane="editor">
+          1. Kodo (.kd)
+        </button>
+        <button type="button" class="mobile-tab" data-mobile-pane="compiled">
+          2. Compiled
+        </button>
+        <button type="button" class="mobile-tab" data-mobile-pane="output">
+          3. Run / Errors
+        </button>
+      </nav>
+
+      <main class="workspace" id="workspace" data-active-pane="editor">
+        <section class="pane pane-editor" aria-labelledby="heading-editor">
+          <div class="pane-header">
+            <h2 id="heading-editor" class="pane-title">Source (<code>main.kd</code>)</h2>
+            <span class="pane-hint">Ctrl+Enter to run</span>
+          </div>
+          <label class="sr-only" for="codeEditor">Kodo source code editor</label>
+          <textarea
+            id="codeEditor"
+            class="code-area"
+            spellcheck="false"
+            autocapitalize="off"
+            autocomplete="off"
+          ></textarea>
+        </section>
+
+        <section class="pane pane-compiled" aria-labelledby="heading-compiled">
+          <div class="pane-header">
+            <h2 id="heading-compiled" class="pane-title sr-only">Compiled target output</h2>
+            <div class="tab-strip" role="tablist" aria-label="Target code view">
+              <button
+                type="button"
+                role="tab"
+                class="tab-btn is-active"
+                data-target-tab="ts"
+                aria-selected="true"
+              >
+                TypeScript
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="tab-btn"
+                data-target-tab="js"
+                aria-selected="false"
+              >
+                JavaScript
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="tab-btn"
+                data-target-tab="py"
+                aria-selected="false"
+              >
+                Python
+              </button>
+            </div>
+            <button id="btnCopyCompiled" type="button" class="btn btn-ghost">Copy</button>
+          </div>
+          <pre id="compiledView" class="code-output" tabindex="0"></pre>
+        </section>
+
+        <section class="pane pane-output" aria-labelledby="heading-output">
+          <div class="pane-header">
+            <h2 id="heading-output" class="pane-title sr-only">Execution and diagnostics</h2>
+            <div class="tab-strip" role="tablist" aria-label="Execution and diagnostic panels">
+              <button
+                type="button"
+                role="tab"
+                class="tab-btn is-active"
+                data-result-tab="stdout"
+                aria-selected="true"
+              >
+                Output
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="tab-btn"
+                data-result-tab="pretty"
+                aria-selected="false"
+              >
+                Diagnostics
+              </button>
+              <button
+                type="button"
+                role="tab"
+                class="tab-btn"
+                data-result-tab="json"
+                aria-selected="false"
+              >
+                AI JSON
+              </button>
+            </div>
+            <button id="btnClearOut" type="button" class="btn btn-ghost">Clear</button>
+          </div>
+          <pre id="resultView" class="code-output result-area" tabindex="0"></pre>
+        </section>
+      </main>
+
+      <footer class="mobile-bottom-bar">
+        <button id="btnMobileRun" type="button" class="btn btn-primary mobile-action-btn">
+          Run
+        </button>
+        <button id="btnMobileFmt" type="button" class="btn btn-secondary mobile-action-btn">
+          Format
+        </button>
+        <button id="btnMobileShare" type="button" class="btn btn-secondary mobile-action-btn">
+          Share
+        </button>
+      </footer>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

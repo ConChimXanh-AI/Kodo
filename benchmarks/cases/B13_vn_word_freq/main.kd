@@ -1,0 +1,26 @@
+struct WordFreq {
+  word: Str
+  count: Int
+}
+
+fn word_freq(text: Str) -> List[WordFreq] {
+  let empty: Map[Str, Int] = #{}
+  let counts = text.trim().to_lower()
+    |> Str.split(" ")
+    |> List.filter(fn(w) => Str.len(w) > 0)
+    |> List.fold(empty, fn(acc, w) => {
+      let prev = match Map.get(acc, w) { Some(n) => n, None => 0 }
+      Map.set(acc, w, prev + 1)
+    })
+  Map.entries(counts)
+    |> List.map(fn(e) => WordFreq(word: e.key, count: e.val))
+    |> List.sort_by(fn(wf) => -wf.count)
+}
+
+fn main() !io {
+  let text = "  Việt  Nam  Việt   Nam Việt  Kodo "
+  let res = word_freq(text)
+    |> List.map(fn(wf) => "{wf.word}:{wf.count}")
+    |> Str.join(",")
+  Io.println(res)
+}

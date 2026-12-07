@@ -1,0 +1,31 @@
+struct AppCfg {
+  host: Str
+  port: Int
+  debug: Bool
+}
+
+fn merge_cfg(base: AppCfg, overrides: Map[Str, Str]) -> Result[AppCfg, Str] {
+  let host = match Map.get(overrides, "host") { Some(h) => h, None => base.host }
+  let port = match Map.get(overrides, "port") {
+    Some(p) => Int.parse(p)?,
+    None => base.port,
+  }
+  let debug = match Map.get(overrides, "debug") {
+    Some(d) => d == "true",
+    None => base.debug,
+  }
+  Ok(base with (host: host, port: port, debug: debug))
+}
+
+fn main() !io {
+  let def_cfg = AppCfg(host: "localhost", port: 8080, debug: false)
+  let env1 = #{"port": "9090", "debug": "true"}
+  let env2 = #{"port": "bad"}
+  for env in [env1, env2] {
+    let s = match merge_cfg(def_cfg, env) {
+      Ok(c) => "{c.host}:{c.port}:{c.debug}",
+      Err(e) => "ERR:{e}",
+    }
+    Io.println(s)
+  }
+}

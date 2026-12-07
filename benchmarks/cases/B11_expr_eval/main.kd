@@ -1,0 +1,31 @@
+enum ExprNode {
+  Lit(v: Int)
+  Add(l: ExprNode, r: ExprNode)
+  Mul(l: ExprNode, r: ExprNode)
+  Div(l: ExprNode, r: ExprNode)
+}
+
+fn eval_node(n: ExprNode) -> Result[Int, Str] {
+  match n {
+    Lit(v) => Ok(v),
+    Add(l, r) => Ok(eval_node(l)? + eval_node(r)?),
+    Mul(l, r) => Ok(eval_node(l)? * eval_node(r)?),
+    Div(l, r) => {
+      let lv = eval_node(l)?
+      let rv = eval_node(r)?
+      if rv == 0 { ret Err("div by zero") }
+      Ok(lv div rv)
+    },
+  }
+}
+
+fn fmt_res(r: Result[Int, Str]) -> Str = match r {
+  Ok(v) => "OK:{v}",
+  Err(e) => "ERR:{e}",
+}
+
+fn main() !io {
+  let e1 = Div(l: Mul(l: Add(l: Lit(v: 4), r: Lit(v: 6)), r: Lit(v: 3)), r: Lit(v: 5))
+  let e2 = Div(l: Lit(v: 10), r: Lit(v: 0))
+  Io.println("{fmt_res(eval_node(e1))}|{fmt_res(eval_node(e2))}")
+}
