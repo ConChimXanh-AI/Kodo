@@ -1,8 +1,12 @@
 # Kodo (`v0.1.0`)
 
+[![CI](https://github.com/ConChimXanh-AI/Kodo/actions/workflows/ci.yml/badge.svg)](https://github.com/ConChimXanh-AI/Kodo/actions/workflows/ci.yml)
+[![Live Playground](https://img.shields.io/badge/Playground-M%E1%BB%9F%20Online-2563eb)](https://conchimxanh-ai.github.io/Kodo/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+
 **Ngôn ngữ lập trình AI-Native ít token, kiểm kiểu chặt, cấm `null`/`undefined` — biên dịch sạch sang cả TypeScript/JS và Python với độ khớp hành vi 100%.**
 
-[English (README.md)](./README.md) · [Đặc tả ngôn ngữ](./docs/SPEC.md) · [Grammar EBNF](./docs/GRAMMAR.ebnf) · [Kết quả Benchmark thật](./benchmarks/RESULTS.md) · [VS Code Extension](./editors/vscode/README.md) · [AI Skill](./ai-skill/SKILL.md) · [Hướng dẫn đóng góp](./CONTRIBUTING.md)
+**[Mở Web Playground Online](https://conchimxanh-ai.github.io/Kodo/)** · [English (README.md)](./README.md) · [Đặc tả ngôn ngữ](./docs/SPEC.md) · [Grammar EBNF](./docs/GRAMMAR.ebnf) · [Kết quả Benchmark thật](./benchmarks/RESULTS.md) · [VS Code Extension](./editors/vscode/README.md) · [AI Skill](./ai-skill/SKILL.md) · [Hướng dẫn đóng góp](./CONTRIBUTING.md)
 
 ---
 
@@ -54,7 +58,9 @@ Số liệu đo thật từ [`node benchmarks/run_bench.js`](./benchmarks/run_be
 
 ## Web Playground chạy 100% trên trình duyệt (`playground/`)
 
-Mở chạy thử trực tiếp không cần backend (thực thi JS trong Web Worker cô lập, hỗ trợ Dark/Light mode và Mobile `390px`):
+**[Dùng thử ngay Web Playground Online](https://conchimxanh-ai.github.io/Kodo/)** — biên dịch & chạy ngay trong trình duyệt không cần cài đặt hay backend (thực thi JS trong Web Worker cô lập, Dark/Light mode, Mobile `390px`, mã nguồn tĩnh tại [`playground/`](./playground/index.html)).
+
+Chạy bản cục bộ:
 
 ```bash
 npm install

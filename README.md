@@ -1,8 +1,12 @@
 # Kodo (`v0.1.0`)
 
+[![CI](https://github.com/ConChimXanh-AI/Kodo/actions/workflows/ci.yml/badge.svg)](https://github.com/ConChimXanh-AI/Kodo/actions/workflows/ci.yml)
+[![Live Playground](https://img.shields.io/badge/Playground-Try%20Online-2563eb)](https://conchimxanh-ai.github.io/Kodo/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+
 **A token-lean, strictly typed, zero-null programming language built for AI agents — compiling cleanly to both TypeScript/JS and Python with 100% behavioral parity.**
 
-[Tiếng Việt (README.vi.md)](./README.vi.md) · [Language Spec](./docs/SPEC.md) · [Formal Grammar](./docs/GRAMMAR.ebnf) · [Benchmark Results](./benchmarks/RESULTS.md) · [VS Code Extension](./editors/vscode/README.md) · [AI Skill](./ai-skill/SKILL.md) · [Contributing](./CONTRIBUTING.md)
+**[Try Live Web Playground](https://conchimxanh-ai.github.io/Kodo/)** · [Tiếng Việt (README.vi.md)](./README.vi.md) · [Language Spec](./docs/SPEC.md) · [Formal Grammar](./docs/GRAMMAR.ebnf) · [Benchmark Results](./benchmarks/RESULTS.md) · [VS Code Extension](./editors/vscode/README.md) · [AI Skill](./ai-skill/SKILL.md) · [Contributing](./CONTRIBUTING.md)
 
 ---
 
@@ -57,7 +61,7 @@ All measurements below were produced by running [`node benchmarks/run_bench.js`]
 
 ## Browser Web Playground (`playground/`)
 
-The [`playground/`](./playground/index.html) directory is a 100% client-side static app (zero backend, sandboxed Web Worker execution, dark/light theme, mobile-ready `390px` layout).
+**[Open Live Web Playground](https://conchimxanh-ai.github.io/Kodo/)** — runs 100% client-side in your browser (zero backend, sandboxed Web Worker execution, dark/light theme, mobile-ready `390px` layout, compiled bundle in [`playground/`](./playground/index.html)).
 
 Run locally:
 
